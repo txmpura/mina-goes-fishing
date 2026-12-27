@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#103859" />
+    <title>Mina Goes Fishing</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main id="game" aria-label="Mina Goes Fishing">
+      <h1 class="sr">Mina Goes Fishing</h1>
+      <canvas
+        id="world"
+        aria-label="Fishing water. Press Space to cast, hook or reel. Use the arrow keys to steer."
+      ></canvas>
+      <header>
+        <button id="place" class="paper" aria-label="Fishing areas">
+          <i aria-hidden="true" class="icon" data-icon="5"></i
+          ><span><strong id="area">Willow Pond</strong><small id="day">Day 1 · Sunny</small></span>
+        </button>
+        <div class="paper" id="wallet">
+          <i aria-hidden="true" class="icon" data-icon="0"></i><span id="money">0</span>
+        </div>
+        <nav aria-label="Game menus">
+          <button aria-label="Map" data-panel="map" class="paper">
+            <i aria-hidden="true" class="icon" data-icon="3"></i>Map
+          </button>
+          <button aria-label="Shop" data-panel="shop" class="paper">
+            <i aria-hidden="true" class="icon" data-icon="2"></i>Shop
+          </button>
+          <button aria-label="Journal" data-panel="book" class="paper">
+            <i aria-hidden="true" class="icon" data-icon="1"></i>Journal
+          </button>
+          <button data-panel="settings" class="paper" aria-label="Pause and settings">
+            <span class="pause"></span>
+          </button>
+        </nav>
+      </header>
+      <div id="unsaved" role="alert" hidden>Saving unavailable in this browser</div>
+      <div id="message" role="status" hidden></div>
+      <div id="meter" hidden>
+        <div><b id="depth"></b><span id="strain"></span></div>
+        <div class="track"><div id="bar"></div></div>
+      </div>
+      <footer>
+        <div id="left">
+          <button id="bait" class="paper" aria-pressed="false">
+            <i aria-hidden="true" class="icon" data-icon="6"></i><span id="baitLabel"></span>
+          </button>
+        </div>
+        <div id="central">
+          <div id="hint" aria-live="polite"></div>
+          <button id="action" class="paper gold" disabled>
+            <i aria-hidden="true" class="icon" data-icon="4"></i><span>Loading…</span><kbd>Space</kbd>
+          </button>
+        </div>
+        <div id="right">
+          <button class="paper" data-panel="goals">
+            <i aria-hidden="true" class="icon" data-icon="7"></i>Quests<b id="pending" hidden></b>
+          </button>
+        </div>
+      </footer>
+      <dialog id="panel" class="paper" aria-labelledby="heading"><div id="contents"></div></dialog>
+    </main>
+    <script src="motion.js"></script>
+    <script src="data.js"></script>
+    <script src="game.js"></script>
+    <script src="goals.js"></script>
+    <script src="weather.js"></script>
+    <script src="draw.js"></script>
+  </body>
+</html>
